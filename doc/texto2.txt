@@ -1,6 +1,6 @@
 ## Fluxo simples para classificar itens (ex: e-mails, tickets, leads, mensagens)
 
-### 1️⃣ Defina o objeto da classificaçêo
+### 1️⃣ Defina o objeto da classificação
 
 O que você vai classificar?
 
@@ -20,35 +20,35 @@ Mantenha poucas e bem definidas:
 * Financeiro
 * Comercial
 * Prioridade
-* Promoçêo
+* Promoção
 * Outros
 
 > Regra prática: se der para explicar cada categoria em 1 frase, está bom.
 
 ---
 
-### 3️⃣ Decida o nível de automaçêo
+### 3️⃣ Decida o nível de automação
 
 Use este mini-fluxo:
 
-A classificaçêo depende apenas de regras claras?
+A classificação depende apenas de regras claras?
 
 * (ex: assunto contém “boleto”, “nota fiscal”)
 
-  * ✅ Sim → Automaçêo simples (if/then)
-  * ❌ Nêo → precisa interpretar texto → usar IA
+  * ✅ Sim → Automação simples (if/then)
+  * ❌ Não → precisa interpretar texto → usar IA
 
 ---
 
 ### 4️⃣ Fluxo recomendado com IA (AI Workflow)
 
-Este é o padrêo mais usado e eficiente:
+Este é o padrão mais usado e eficiente:
 
 1. Entrada
 
    * Novo e-mail / mensagem / ticket
 
-2. Passo de IA – Classificaçêo
+2. Passo de IA – Classificação
 
    * A IA lê:
 
@@ -59,15 +59,15 @@ Este é o padrêo mais usado e eficiente:
 
      * Categoria
      * (opcional) nível de prioridade
-     * (opcional) confiança da classificaçêo
+     * (opcional) confiança da classificação
 
-3. Decisêo de rota
+3. Decisão de rota
 
    * Se categoria = Suporte → enviar para fila X
    * Se categoria = Financeiro → enviar para fila Y
    * Se categoria = Comercial → criar lead / CRM
 
-4. Açêo final
+4. Ação final
 
    * Notificar time
    * Criar ticket
@@ -75,7 +75,7 @@ Este é o padrêo mais usado e eficiente:
    * Registrar no banco de dados
 
 📌 Importante:
-O caminho é fixo, só a decisêo no meio usa IA → isso é um AI Workflow, nêo um agente.
+O caminho é fixo, só a decisão no meio usa IA → isso é um AI Workflow, não um agente.
 
 ---
 
@@ -83,14 +83,14 @@ O caminho é fixo, só a decisêo no meio usa IA → isso é um AI Workflow, nê
 
 Use um AI Agent apenas se:
 
-* A classificaçêo exigir:
+* A classificação exigir:
 
   * Buscar dados extras
-  * Reavaliar a decisêo
+  * Reavaliar a decisão
   * Fazer múltiplas consultas
 * Ou se:
 
-  * A IA nêo tiver certeza
+  * A IA não tiver certeza
   * Precisar pedir mais contexto
   * Adaptar o fluxo dinamicamente
 
@@ -103,4 +103,4 @@ Exemplo:
 ## Resumo em uma frase
 
 👉 Classificar = Entrada → IA decide a categoria → fluxo fixo executa ações.
-Só use agentes se a decisêo nêo puder ser feita em um único passo.
+Só use agentes se a decisão não puder ser feita em um único passo.

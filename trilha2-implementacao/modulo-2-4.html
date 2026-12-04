@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 2.4: Roteamento e Acoes Automatizadas | Automacao 2026</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 2.4: Roteamento e Acoes Automatizadas | Automacao 2026</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -17,423 +40,14 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .gradient-text { background: linear-gradient(90deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #f8fafc !important; }
-    html:not(.dark) .bg-dark-800 { background-color: #ffffff !important; }
-    html:not(.dark) .bg-dark-700 { background-color: #f1f5f9 !important; }
-    html:not(.dark) .border-dark-600 { border-color: #e2e8f0 !important; }
-    html:not(.dark) .border-dark-700 { border-color: #e2e8f0 !important; }
-    html:not(.dark) .text-neutral-100 { color: #1e293b !important; }
-    html:not(.dark) .text-neutral-200 { color: #334155 !important; }
-    html:not(.dark) .text-neutral-300 { color: #475569 !important; }
-    html:not(.dark) .text-neutral-400 { color: #64748b !important; }
-    pre { background: #1e293b; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; }
-    code { font-family: 'Monaco', 'Consolas', monospace; font-size: 0.875rem; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <!-- Logo -->
-        <a href="../index.html" class="text-lg sm:text-xl font-bold gradient-text">AUTOMACAO 2026</a>
-
-        <!-- Trilhas -->
-        <div class="flex items-center gap-2 sm:gap-4">
-          <a href="../trilha1-fundamentos/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-emerald-400 hover:border-emerald-500/50 font-medium text-xs sm:text-sm transition-all">
-            <span>📚</span>
-            <span class="hidden sm:inline">Trilha 1</span>
-          </a>
-          <a href="index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-blue-500/20 border-2 border-blue-500 text-blue-400 font-semibold text-xs sm:text-sm transition-all">
-            <span>🔧</span>
-            <span class="hidden sm:inline">Trilha 2</span>
-          </a>
-          <a href="../trilha3-maestria/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-purple-400 hover:border-purple-500/50 font-medium text-xs sm:text-sm transition-all">
-            <span>🚀</span>
-            <span class="hidden sm:inline">Trilha 3</span>
-          </a>
-        </div>
-
-        <!-- Modulo -->
-        <span class="text-blue-400 font-semibold text-sm">2.4</span>
-      </div>
-    </div>
-  </nav>
-
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <span class="inline-block px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full text-sm font-semibold mb-4">
-        MODULO 2.4 - IMPLEMENTACAO
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-bold mb-4">Roteamento e Acoes Automatizadas</h1>
-      <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
-        Direcione para filas, crie tickets, responda automaticamente e escale para humanos
-      </p>
-    </div>
-
-    <!-- Stats -->
-    <div class="grid grid-cols-3 gap-4 mb-12">
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-blue-400">3</div>
-        <div class="text-xs text-neutral-400">Tipos de Roteamento</div>
-      </div>
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-blue-400">5+</div>
-        <div class="text-xs text-neutral-400">Acoes Automaticas</div>
-      </div>
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-blue-400">100%</div>
-        <div class="text-xs text-neutral-400">Pratico</div>
-      </div>
-    </div>
-
-    <!-- Tipos de Roteamento -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-2xl p-8 border border-blue-500/30">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🔀</span>
-          <div>
-            <h2 class="text-2xl font-bold text-blue-400">Tipos de Roteamento</h2>
-            <p class="text-neutral-400">Diferentes criterios para direcionar o fluxo</p>
-          </div>
-        </div>
-
-        <p class="text-lg text-neutral-300 mb-6">
-          Apos a IA classificar, voce precisa decidir para onde enviar cada item. Existem <strong class="text-blue-400">tres tipos principais</strong> de roteamento que podem ser combinados para criar fluxos inteligentes.
-        </p>
-
-        <div class="space-y-4">
-          <div class="bg-dark-700/50 rounded-xl p-5 border-l-4 border-blue-500">
-            <h4 class="font-bold text-blue-400 mb-2">1. Roteamento por Categoria</h4>
-            <p class="text-neutral-300 text-sm">Cada categoria vai para uma fila diferente. Suporte tecnico vai para dev, comercial vai para vendas, etc.</p>
-          </div>
-          <div class="bg-dark-700/50 rounded-xl p-5 border-l-4 border-red-500">
-            <h4 class="font-bold text-red-400 mb-2">2. Roteamento por Prioridade</h4>
-            <p class="text-neutral-300 text-sm">Casos urgentes vao para fila prioritaria com notificacao imediata. Atende SLAs criticos.</p>
-          </div>
-          <div class="bg-dark-700/50 rounded-xl p-5 border-l-4 border-yellow-500">
-            <h4 class="font-bold text-yellow-400 mb-2">3. Roteamento por Confianca</h4>
-            <p class="text-neutral-300 text-sm">Quando a IA tem baixa confianca, escala para revisao humana antes de processar.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Roteamento por Categoria -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🏷️</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Roteamento por Categoria</h2>
-            <p class="text-neutral-400">Direcionando para equipes especializadas</p>
-          </div>
-        </div>
-
-        <div class="bg-dark-700/50 rounded-xl p-6 mb-6">
-          <h4 class="font-bold text-blue-400 mb-4">Estrutura tipica:</h4>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="space-y-2">
-              <div class="flex items-center text-sm">
-                <span class="w-32 text-neutral-400">suporte_tecnico</span>
-                <span class="text-neutral-500 mx-2">→</span>
-                <span class="text-blue-400">#suporte-dev</span>
-              </div>
-              <div class="flex items-center text-sm">
-                <span class="w-32 text-neutral-400">comercial</span>
-                <span class="text-neutral-500 mx-2">→</span>
-                <span class="text-purple-400">#vendas</span>
-              </div>
-              <div class="flex items-center text-sm">
-                <span class="w-32 text-neutral-400">financeiro</span>
-                <span class="text-neutral-500 mx-2">→</span>
-                <span class="text-emerald-400">#financeiro</span>
-              </div>
-            </div>
-            <div class="space-y-2">
-              <div class="flex items-center text-sm">
-                <span class="w-32 text-neutral-400">cancelamento</span>
-                <span class="text-neutral-500 mx-2">→</span>
-                <span class="text-red-400">#retencao</span>
-              </div>
-              <div class="flex items-center text-sm">
-                <span class="w-32 text-neutral-400">reclamacao</span>
-                <span class="text-neutral-500 mx-2">→</span>
-                <span class="text-red-400">#retencao</span>
-              </div>
-              <div class="flex items-center text-sm">
-                <span class="w-32 text-neutral-400">outros</span>
-                <span class="text-neutral-500 mx-2">→</span>
-                <span class="text-neutral-400">#geral</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-emerald-900/20 rounded-xl p-4 border border-emerald-500/30">
-          <p class="text-emerald-400 font-semibold mb-1">Beneficio:</p>
-          <p class="text-neutral-300 text-sm">Cada equipe recebe apenas o que e relevante para ela. Menos ruido, mais foco, resposta mais rapida.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Roteamento por Prioridade -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🚨</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Roteamento por Prioridade</h2>
-            <p class="text-neutral-400">Tratamento diferenciado por urgencia</p>
-          </div>
-        </div>
-
-        <div class="space-y-4 mb-6">
-          <div class="flex items-center bg-red-900/20 p-4 rounded-xl border border-red-500/30">
-            <div class="w-20 text-center mr-4">
-              <span class="text-2xl font-bold text-red-400">ALTA</span>
-            </div>
-            <div>
-              <h4 class="font-bold text-red-400">Acao imediata</h4>
-              <p class="text-neutral-300 text-sm">Notificacao push, mencao @here no Slack, SMS para plantao, ticket com SLA de 1h</p>
-            </div>
-          </div>
-
-          <div class="flex items-center bg-yellow-900/20 p-4 rounded-xl border border-yellow-500/30">
-            <div class="w-20 text-center mr-4">
-              <span class="text-2xl font-bold text-yellow-400">MEDIA</span>
-            </div>
-            <div>
-              <h4 class="font-bold text-yellow-400">Processamento normal</h4>
-              <p class="text-neutral-300 text-sm">Notificacao normal no canal, ticket com SLA de 4h, sem interrupcoes</p>
-            </div>
-          </div>
-
-          <div class="flex items-center bg-emerald-900/20 p-4 rounded-xl border border-emerald-500/30">
-            <div class="w-20 text-center mr-4">
-              <span class="text-2xl font-bold text-emerald-400">BAIXA</span>
-            </div>
-            <div>
-              <h4 class="font-bold text-emerald-400">Fila padrao</h4>
-              <p class="text-neutral-300 text-sm">Adicionado a fila normal, ticket com SLA de 24h, processado em horario comercial</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-dark-700 rounded-xl p-5">
-          <h4 class="font-bold text-neutral-200 mb-3">Exemplo de logica combinada:</h4>
-          <pre class="text-sm"><code class="text-neutral-300"><span class="text-purple-400">if</span> (prioridade === <span class="text-emerald-400">"alta"</span>) {
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.gradient-text{background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#f8fafc!important}html:not(.dark) .bg-dark-800{background-color:#fff!important}html:not(.dark) .bg-dark-700{background-color:#f1f5f9!important}html:not(.dark) .border-dark-600{border-color:#e2e8f0!important}html:not(.dark) .border-dark-700{border-color:#e2e8f0!important}html:not(.dark) .text-neutral-100{color:#1e293b!important}html:not(.dark) .text-neutral-200{color:#334155!important}html:not(.dark) .text-neutral-300{color:#475569!important}html:not(.dark) .text-neutral-400{color:#64748b!important}pre{background:#1e293b;border-radius:.5rem;padding:1rem;overflow-x:auto}code{font-family:Monaco,Consolas,monospace;font-size:.875rem}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <a href="../index.html" class="text-lg sm:text-xl font-bold gradient-text">AUTOMACAO 2026</a> <div class="flex items-center gap-2 sm:gap-4"> <a href="../trilha1-fundamentos/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-emerald-400 hover:border-emerald-500/50 font-medium text-xs sm:text-sm transition-all"> <span>📚</span> <span class="hidden sm:inline">Trilha 1</span> </a> <a href="index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-blue-500/20 border-2 border-blue-500 text-blue-400 font-semibold text-xs sm:text-sm transition-all"> <span>🔧</span> <span class="hidden sm:inline">Trilha 2</span> </a> <a href="../trilha3-maestria/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-purple-400 hover:border-purple-500/50 font-medium text-xs sm:text-sm transition-all"> <span>🚀</span> <span class="hidden sm:inline">Trilha 3</span> </a> </div> <span class="text-blue-400 font-semibold text-sm">2.4</span> </div> </div> </nav> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="text-center mb-12"> <span class="inline-block px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full text-sm font-semibold mb-4"> MODULO 2.4 - IMPLEMENTACAO </span> <h1 class="text-4xl sm:text-5xl font-bold mb-4">Roteamento e Acoes Automatizadas</h1> <p class="text-xl text-neutral-400 max-w-2xl mx-auto"> Direcione para filas, crie tickets, responda automaticamente e escale para humanos </p> </div> <div class="grid grid-cols-3 gap-4 mb-12"> <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"> <div class="text-2xl font-bold text-blue-400">3</div> <div class="text-xs text-neutral-400">Tipos de Roteamento</div> </div> <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"> <div class="text-2xl font-bold text-blue-400">5+</div> <div class="text-xs text-neutral-400">Acoes Automaticas</div> </div> <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"> <div class="text-2xl font-bold text-blue-400">100%</div> <div class="text-xs text-neutral-400">Pratico</div> </div> </div> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-2xl p-8 border border-blue-500/30"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">🔀</span> <div> <h2 class="text-2xl font-bold text-blue-400">Tipos de Roteamento</h2> <p class="text-neutral-400">Diferentes criterios para direcionar o fluxo</p> </div> </div> <p class="text-lg text-neutral-300 mb-6"> Apos a IA classificar, voce precisa decidir para onde enviar cada item. Existem <strong class="text-blue-400">tres tipos principais</strong> de roteamento que podem ser combinados para criar fluxos inteligentes. </p> <div class="space-y-4"> <div class="bg-dark-700/50 rounded-xl p-5 border-l-4 border-blue-500"> <h4 class="font-bold text-blue-400 mb-2">1. Roteamento por Categoria</h4> <p class="text-neutral-300 text-sm">Cada categoria vai para uma fila diferente. Suporte tecnico vai para dev, comercial vai para vendas, etc.</p> </div> <div class="bg-dark-700/50 rounded-xl p-5 border-l-4 border-red-500"> <h4 class="font-bold text-red-400 mb-2">2. Roteamento por Prioridade</h4> <p class="text-neutral-300 text-sm">Casos urgentes vao para fila prioritaria com notificacao imediata. Atende SLAs criticos.</p> </div> <div class="bg-dark-700/50 rounded-xl p-5 border-l-4 border-yellow-500"> <h4 class="font-bold text-yellow-400 mb-2">3. Roteamento por Confianca</h4> <p class="text-neutral-300 text-sm">Quando a IA tem baixa confianca, escala para revisao humana antes de processar.</p> </div> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">🏷️</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Roteamento por Categoria</h2> <p class="text-neutral-400">Direcionando para equipes especializadas</p> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 mb-6"> <h4 class="font-bold text-blue-400 mb-4">Estrutura tipica:</h4> <div class="grid md:grid-cols-2 gap-4"> <div class="space-y-2"> <div class="flex items-center text-sm"> <span class="w-32 text-neutral-400">suporte_tecnico</span> <span class="text-neutral-500 mx-2">→</span> <span class="text-blue-400">#suporte-dev</span> </div> <div class="flex items-center text-sm"> <span class="w-32 text-neutral-400">comercial</span> <span class="text-neutral-500 mx-2">→</span> <span class="text-purple-400">#vendas</span> </div> <div class="flex items-center text-sm"> <span class="w-32 text-neutral-400">financeiro</span> <span class="text-neutral-500 mx-2">→</span> <span class="text-emerald-400">#financeiro</span> </div> </div> <div class="space-y-2"> <div class="flex items-center text-sm"> <span class="w-32 text-neutral-400">cancelamento</span> <span class="text-neutral-500 mx-2">→</span> <span class="text-red-400">#retencao</span> </div> <div class="flex items-center text-sm"> <span class="w-32 text-neutral-400">reclamacao</span> <span class="text-neutral-500 mx-2">→</span> <span class="text-red-400">#retencao</span> </div> <div class="flex items-center text-sm"> <span class="w-32 text-neutral-400">outros</span> <span class="text-neutral-500 mx-2">→</span> <span class="text-neutral-400">#geral</span> </div> </div> </div> </div> <div class="bg-emerald-900/20 rounded-xl p-4 border border-emerald-500/30"> <p class="text-emerald-400 font-semibold mb-1">Beneficio:</p> <p class="text-neutral-300 text-sm">Cada equipe recebe apenas o que e relevante para ela. Menos ruido, mais foco, resposta mais rapida.</p> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">🚨</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Roteamento por Prioridade</h2> <p class="text-neutral-400">Tratamento diferenciado por urgencia</p> </div> </div> <div class="space-y-4 mb-6"> <div class="flex items-center bg-red-900/20 p-4 rounded-xl border border-red-500/30"> <div class="w-20 text-center mr-4"> <span class="text-2xl font-bold text-red-400">ALTA</span> </div> <div> <h4 class="font-bold text-red-400">Acao imediata</h4> <p class="text-neutral-300 text-sm">Notificacao push, mencao @here no Slack, SMS para plantao, ticket com SLA de 1h</p> </div> </div> <div class="flex items-center bg-yellow-900/20 p-4 rounded-xl border border-yellow-500/30"> <div class="w-20 text-center mr-4"> <span class="text-2xl font-bold text-yellow-400">MEDIA</span> </div> <div> <h4 class="font-bold text-yellow-400">Processamento normal</h4> <p class="text-neutral-300 text-sm">Notificacao normal no canal, ticket com SLA de 4h, sem interrupcoes</p> </div> </div> <div class="flex items-center bg-emerald-900/20 p-4 rounded-xl border border-emerald-500/30"> <div class="w-20 text-center mr-4"> <span class="text-2xl font-bold text-emerald-400">BAIXA</span> </div> <div> <h4 class="font-bold text-emerald-400">Fila padrao</h4> <p class="text-neutral-300 text-sm">Adicionado a fila normal, ticket com SLA de 24h, processado em horario comercial</p> </div> </div> </div> <div class="bg-dark-700 rounded-xl p-5"> <h4 class="font-bold text-neutral-200 mb-3">Exemplo de logica combinada:</h4> <pre class="text-sm"><code class="text-neutral-300"><span class="text-purple-400">if</span> (prioridade === <span class="text-emerald-400">"alta"</span>) {
   <span class="text-neutral-500">// Notificar imediatamente</span>
   slack.send({ channel: categoria, mention: <span class="text-emerald-400">"@here"</span> });
   sms.send({ to: plantao, message: resumo });
 } <span class="text-purple-400">else</span> {
   <span class="text-neutral-500">// Notificar normalmente</span>
   slack.send({ channel: categoria });
-}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Roteamento por Confianca -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">📊</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Roteamento por Confianca</h2>
-            <p class="text-neutral-400">Human-in-the-loop quando necessario</p>
-          </div>
-        </div>
-
-        <div class="bg-dark-700/50 rounded-xl p-6 mb-6">
-          <h4 class="font-bold text-yellow-400 mb-4">Fluxo de decisao:</h4>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <span class="bg-purple-500/20 text-purple-400 px-3 py-2 rounded-lg text-sm">IA retorna confianca</span>
-            <span class="text-neutral-500">→</span>
-            <span class="bg-yellow-500/20 text-yellow-400 px-3 py-2 rounded-lg text-sm">Verifica threshold</span>
-            <span class="text-neutral-500">→</span>
-            <div class="flex flex-col gap-2">
-              <span class="bg-emerald-500/20 text-emerald-400 px-3 py-2 rounded-lg text-sm">≥70% → Automatico</span>
-              <span class="bg-red-500/20 text-red-400 px-3 py-2 rounded-lg text-sm">&lt;70% → Humano revisa</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-4 mb-6">
-          <div class="bg-emerald-900/10 p-4 rounded-xl border border-emerald-500/20">
-            <h4 class="font-bold text-emerald-400 mb-2">Confianca alta (≥70%)</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>• Processa automaticamente</li>
-              <li>• Roteia para fila correta</li>
-              <li>• Executa acoes configuradas</li>
-              <li>• Registra para auditoria</li>
-            </ul>
-          </div>
-          <div class="bg-red-900/10 p-4 rounded-xl border border-red-500/20">
-            <h4 class="font-bold text-red-400 mb-2">Confianca baixa (&lt;70%)</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>• Envia para fila de revisao</li>
-              <li>• Humano valida/corrige</li>
-              <li>• Aprende com correcoes</li>
-              <li>• Melhora prompt futuro</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="bg-blue-900/20 rounded-xl p-4 border border-blue-500/30">
-          <p class="text-blue-400 font-semibold mb-1">Por que isso e importante?</p>
-          <p class="text-neutral-300 text-sm">Casos ambiguos classificados erroneamente podem causar problemas serios. Melhor escalar para humano do que errar automaticamente.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Acoes Automatizadas -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">⚡</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Acoes Automatizadas</h2>
-            <p class="text-neutral-400">O que fazer apos rotear</p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-4 mb-6">
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">🎫</span>
-              <h4 class="font-bold text-blue-400">Criar Ticket</h4>
-            </div>
-            <p class="text-neutral-300 text-sm mb-3">Crie tickets automaticamente no seu sistema de suporte com todos os dados ja preenchidos.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Zendesk</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Freshdesk</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Jira</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Linear</span>
-            </div>
-          </div>
-
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">🔔</span>
-              <h4 class="font-bold text-purple-400">Notificar</h4>
-            </div>
-            <p class="text-neutral-300 text-sm mb-3">Envie notificacoes para as pessoas certas nos canais certos.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Slack</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Teams</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Discord</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Email</span>
-            </div>
-          </div>
-
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">📧</span>
-              <h4 class="font-bold text-emerald-400">Resposta Automatica</h4>
-            </div>
-            <p class="text-neutral-300 text-sm mb-3">Envie uma resposta inicial ao cliente confirmando recebimento e prazo estimado.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Gmail</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">SendGrid</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Mailgun</span>
-            </div>
-          </div>
-
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">📊</span>
-              <h4 class="font-bold text-yellow-400">Registrar Dados</h4>
-            </div>
-            <p class="text-neutral-300 text-sm mb-3">Salve em planilha ou banco de dados para analise posterior e metricas.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Google Sheets</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Airtable</span>
-              <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Notion</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tratamento de Erros -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">⚠️</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Tratamento de Erros e Excecoes</h2>
-            <p class="text-neutral-400">O que fazer quando algo da errado</p>
-          </div>
-        </div>
-
-        <div class="space-y-4 mb-6">
-          <div class="bg-red-900/10 p-5 rounded-xl border border-red-500/20">
-            <h4 class="font-bold text-red-400 mb-2">Erro na API de IA</h4>
-            <p class="text-neutral-300 text-sm mb-2">Rate limit, timeout, erro 500</p>
-            <div class="bg-dark-800/50 p-3 rounded-lg">
-              <p class="text-neutral-400 text-sm"><strong>Solucao:</strong> Retry com backoff exponencial (3x), depois fallback para fila manual</p>
-            </div>
-          </div>
-
-          <div class="bg-yellow-900/10 p-5 rounded-xl border border-yellow-500/20">
-            <h4 class="font-bold text-yellow-400 mb-2">JSON Invalido</h4>
-            <p class="text-neutral-300 text-sm mb-2">IA retornou resposta mal formatada</p>
-            <div class="bg-dark-800/50 p-3 rounded-lg">
-              <p class="text-neutral-400 text-sm"><strong>Solucao:</strong> Tentar parsear com regex, ou enviar para revisao humana</p>
-            </div>
-          </div>
-
-          <div class="bg-blue-900/10 p-5 rounded-xl border border-blue-500/20">
-            <h4 class="font-bold text-blue-400 mb-2">Categoria Desconhecida</h4>
-            <p class="text-neutral-300 text-sm mb-2">IA retornou categoria que nao existe</p>
-            <div class="bg-dark-800/50 p-3 rounded-lg">
-              <p class="text-neutral-400 text-sm"><strong>Solucao:</strong> Mapear para "outros" e registrar para ajuste de prompt</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-dark-700 rounded-xl p-5">
-          <h4 class="font-bold text-neutral-200 mb-3">Padrao de error handling:</h4>
-          <pre class="text-sm"><code class="text-neutral-300"><span class="text-purple-400">try</span> {
+}</code></pre> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">📊</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Roteamento por Confianca</h2> <p class="text-neutral-400">Human-in-the-loop quando necessario</p> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 mb-6"> <h4 class="font-bold text-yellow-400 mb-4">Fluxo de decisao:</h4> <div class="flex flex-wrap items-center justify-center gap-3"> <span class="bg-purple-500/20 text-purple-400 px-3 py-2 rounded-lg text-sm">IA retorna confianca</span> <span class="text-neutral-500">→</span> <span class="bg-yellow-500/20 text-yellow-400 px-3 py-2 rounded-lg text-sm">Verifica threshold</span> <span class="text-neutral-500">→</span> <div class="flex flex-col gap-2"> <span class="bg-emerald-500/20 text-emerald-400 px-3 py-2 rounded-lg text-sm">≥70% → Automatico</span> <span class="bg-red-500/20 text-red-400 px-3 py-2 rounded-lg text-sm">&lt;70% → Humano revisa</span> </div> </div> </div> <div class="grid md:grid-cols-2 gap-4 mb-6"> <div class="bg-emerald-900/10 p-4 rounded-xl border border-emerald-500/20"> <h4 class="font-bold text-emerald-400 mb-2">Confianca alta (≥70%)</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>• Processa automaticamente</li> <li>• Roteia para fila correta</li> <li>• Executa acoes configuradas</li> <li>• Registra para auditoria</li> </ul> </div> <div class="bg-red-900/10 p-4 rounded-xl border border-red-500/20"> <h4 class="font-bold text-red-400 mb-2">Confianca baixa (&lt;70%)</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>• Envia para fila de revisao</li> <li>• Humano valida/corrige</li> <li>• Aprende com correcoes</li> <li>• Melhora prompt futuro</li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl p-4 border border-blue-500/30"> <p class="text-blue-400 font-semibold mb-1">Por que isso e importante?</p> <p class="text-neutral-300 text-sm">Casos ambiguos classificados erroneamente podem causar problemas serios. Melhor escalar para humano do que errar automaticamente.</p> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">⚡</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Acoes Automatizadas</h2> <p class="text-neutral-400">O que fazer apos rotear</p> </div> </div> <div class="grid md:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">🎫</span> <h4 class="font-bold text-blue-400">Criar Ticket</h4> </div> <p class="text-neutral-300 text-sm mb-3">Crie tickets automaticamente no seu sistema de suporte com todos os dados ja preenchidos.</p> <div class="flex flex-wrap gap-2"> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Zendesk</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Freshdesk</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Jira</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Linear</span> </div> </div> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">🔔</span> <h4 class="font-bold text-purple-400">Notificar</h4> </div> <p class="text-neutral-300 text-sm mb-3">Envie notificacoes para as pessoas certas nos canais certos.</p> <div class="flex flex-wrap gap-2"> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Slack</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Teams</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Discord</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Email</span> </div> </div> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">📧</span> <h4 class="font-bold text-emerald-400">Resposta Automatica</h4> </div> <p class="text-neutral-300 text-sm mb-3">Envie uma resposta inicial ao cliente confirmando recebimento e prazo estimado.</p> <div class="flex flex-wrap gap-2"> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Gmail</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">SendGrid</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Mailgun</span> </div> </div> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">📊</span> <h4 class="font-bold text-yellow-400">Registrar Dados</h4> </div> <p class="text-neutral-300 text-sm mb-3">Salve em planilha ou banco de dados para analise posterior e metricas.</p> <div class="flex flex-wrap gap-2"> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Google Sheets</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Airtable</span> <span class="bg-dark-600 text-neutral-400 px-2 py-1 rounded text-xs">Notion</span> </div> </div> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">⚠️</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Tratamento de Erros e Excecoes</h2> <p class="text-neutral-400">O que fazer quando algo da errado</p> </div> </div> <div class="space-y-4 mb-6"> <div class="bg-red-900/10 p-5 rounded-xl border border-red-500/20"> <h4 class="font-bold text-red-400 mb-2">Erro na API de IA</h4> <p class="text-neutral-300 text-sm mb-2">Rate limit, timeout, erro 500</p> <div class="bg-dark-800/50 p-3 rounded-lg"> <p class="text-neutral-400 text-sm"><strong>Solucao:</strong> Retry com backoff exponencial (3x), depois fallback para fila manual</p> </div> </div> <div class="bg-yellow-900/10 p-5 rounded-xl border border-yellow-500/20"> <h4 class="font-bold text-yellow-400 mb-2">JSON Invalido</h4> <p class="text-neutral-300 text-sm mb-2">IA retornou resposta mal formatada</p> <div class="bg-dark-800/50 p-3 rounded-lg"> <p class="text-neutral-400 text-sm"><strong>Solucao:</strong> Tentar parsear com regex, ou enviar para revisao humana</p> </div> </div> <div class="bg-blue-900/10 p-5 rounded-xl border border-blue-500/20"> <h4 class="font-bold text-blue-400 mb-2">Categoria Desconhecida</h4> <p class="text-neutral-300 text-sm mb-2">IA retornou categoria que nao existe</p> <div class="bg-dark-800/50 p-3 rounded-lg"> <p class="text-neutral-400 text-sm"><strong>Solucao:</strong> Mapear para "outros" e registrar para ajuste de prompt</p> </div> </div> </div> <div class="bg-dark-700 rounded-xl p-5"> <h4 class="font-bold text-neutral-200 mb-3">Padrao de error handling:</h4> <pre class="text-sm"><code class="text-neutral-300"><span class="text-purple-400">try</span> {
   result = <span class="text-purple-400">await</span> callAI(email);
   <span class="text-purple-400">if</span> (!isValidJSON(result)) <span class="text-purple-400">throw</span> <span class="text-red-400">"Invalid JSON"</span>;
   processResult(result);
@@ -444,128 +58,49 @@
   sendToHumanReview(email, error);
   <span class="text-neutral-500">// Alerta para time de ops</span>
   alertOps(<span class="text-emerald-400">"Workflow error"</span>, error);
-}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Escalacao Humana -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">👤</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Escalacao para Humano</h2>
-            <p class="text-neutral-400">Quando e como passar para revisao manual</p>
-          </div>
-        </div>
-
-        <div class="bg-dark-700/50 rounded-xl p-6 mb-6">
-          <h4 class="font-bold text-purple-400 mb-4">Criterios para escalacao:</h4>
-          <div class="grid md:grid-cols-2 gap-4">
-            <ul class="space-y-2 text-neutral-300 text-sm">
-              <li class="flex items-center">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Confianca da IA &lt; 70%</span>
-              </li>
-              <li class="flex items-center">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Cliente marcado como VIP</span>
-              </li>
-              <li class="flex items-center">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Mencao de advogado/juridico</span>
-              </li>
-            </ul>
-            <ul class="space-y-2 text-neutral-300 text-sm">
-              <li class="flex items-center">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Palavras-chave sensiveis</span>
-              </li>
-              <li class="flex items-center">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Erro no processamento</span>
-              </li>
-              <li class="flex items-center">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Categoria "outros" + alta prioridade</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="bg-emerald-900/20 rounded-xl p-4 border border-emerald-500/30">
-          <p class="text-emerald-400 font-semibold mb-1">Melhor pratica:</p>
-          <p class="text-neutral-300 text-sm">Quando escalar, inclua o contexto: email original, classificacao da IA, score de confianca, e porque foi escalado. Facilita a decisao do humano.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resumo -->
-    <section class="mb-12">
-      <div class="bg-primary/10 rounded-2xl p-8 border border-primary/30">
-        <h2 class="text-2xl font-bold gradient-text mb-6 text-center">Resumo do Modulo</h2>
-
-        <div class="space-y-4 mb-8">
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-blue-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">3 tipos de roteamento: categoria, prioridade e confianca</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-blue-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Combine tipos de roteamento para fluxos mais inteligentes</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-blue-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Acoes: criar tickets, notificar, responder, registrar</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-blue-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Sempre tenha tratamento de erros e fallbacks</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-blue-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Human-in-the-loop para casos de baixa confianca</span>
-          </div>
-        </div>
-
-        <div class="bg-dark-800 rounded-xl p-6 text-center">
-          <p class="text-2xl font-bold gradient-text mb-2">Proximo Passo</p>
-          <p class="text-xl text-neutral-200">Aprenda a otimizar e monitorar seus workflows!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Navegacao -->
-    <div class="flex justify-between items-center pt-8 border-t border-dark-700">
-      <a href="modulo-2-3.html" class="flex items-center text-neutral-400 hover:text-primary transition-colors">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Anterior: Construindo
-      </a>
-      <a href="modulo-2-5.html" class="flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-        Proximo: Otimizacao
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-dark-900 border-t border-dark-700 py-8">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 text-sm">Automacao 2026 - Modulo 2.4: Roteamento e Acoes Automatizadas</p>
-    </div>
-  </footer>
-
-  <script>
-    if (localStorage.getItem('color-theme') === 'light') {
+}</code></pre> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">👤</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Escalacao para Humano</h2> <p class="text-neutral-400">Quando e como passar para revisao manual</p> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 mb-6"> <h4 class="font-bold text-purple-400 mb-4">Criterios para escalacao:</h4> <div class="grid md:grid-cols-2 gap-4"> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-center"> <span class="text-purple-400 mr-2">•</span> <span>Confianca da IA &lt; 70%</span> </li> <li class="flex items-center"> <span class="text-purple-400 mr-2">•</span> <span>Cliente marcado como VIP</span> </li> <li class="flex items-center"> <span class="text-purple-400 mr-2">•</span> <span>Mencao de advogado/juridico</span> </li> </ul> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-center"> <span class="text-purple-400 mr-2">•</span> <span>Palavras-chave sensiveis</span> </li> <li class="flex items-center"> <span class="text-purple-400 mr-2">•</span> <span>Erro no processamento</span> </li> <li class="flex items-center"> <span class="text-purple-400 mr-2">•</span> <span>Categoria "outros" + alta prioridade</span> </li> </ul> </div> </div> <div class="bg-emerald-900/20 rounded-xl p-4 border border-emerald-500/30"> <p class="text-emerald-400 font-semibold mb-1">Melhor pratica:</p> <p class="text-neutral-300 text-sm">Quando escalar, inclua o contexto: email original, classificacao da IA, score de confianca, e porque foi escalado. Facilita a decisao do humano.</p> </div> </div> </section> <section class="mb-12"> <div class="bg-primary/10 rounded-2xl p-8 border border-primary/30"> <h2 class="text-2xl font-bold gradient-text mb-6 text-center">Resumo do Modulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-blue-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">3 tipos de roteamento: categoria, prioridade e confianca</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-blue-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Combine tipos de roteamento para fluxos mais inteligentes</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-blue-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Acoes: criar tickets, notificar, responder, registrar</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-blue-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Sempre tenha tratamento de erros e fallbacks</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-blue-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Human-in-the-loop para casos de baixa confianca</span> </div> </div> <div class="bg-dark-800 rounded-xl p-6 text-center"> <p class="text-2xl font-bold gradient-text mb-2">Proximo Passo</p> <p class="text-xl text-neutral-200">Aprenda a otimizar e monitorar seus workflows!</p> </div> </div> </section> <div class="flex justify-between items-center pt-8 border-t border-dark-700"> <a href="modulo-2-3.html" class="flex items-center text-neutral-400 hover:text-primary transition-colors"> <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> Anterior: Construindo </a> <a href="modulo-2-5.html" class="flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors"> Proximo: Otimizacao <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </main> <footer class="bg-dark-900 border-t border-dark-700 py-8"> <div class="max-w-4xl mx-auto px-4 text-center"> <p class="text-neutral-500 text-sm">Automacao 2026 - Modulo 2.4: Roteamento e Acoes Automatizadas</p> </div> </footer> <script> if (localStorage.getItem('color-theme') === 'light') {
       document.documentElement.classList.remove('dark');
     } else {
       document.documentElement.classList.add('dark');
+    } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-  </script>
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

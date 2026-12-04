@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 3.1: AI Agents - Quando e Por Que | Automacao 2026</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 3.1: AI Agents - Quando e Por Que | Automacao 2026</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -17,561 +40,49 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .gradient-text { background: linear-gradient(90deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #f8fafc !important; }
-    html:not(.dark) .bg-dark-800 { background-color: #ffffff !important; }
-    html:not(.dark) .bg-dark-700 { background-color: #f1f5f9 !important; }
-    html:not(.dark) .border-dark-600 { border-color: #e2e8f0 !important; }
-    html:not(.dark) .border-dark-700 { border-color: #e2e8f0 !important; }
-    html:not(.dark) .text-neutral-100 { color: #1e293b !important; }
-    html:not(.dark) .text-neutral-200 { color: #334155 !important; }
-    html:not(.dark) .text-neutral-300 { color: #475569 !important; }
-    html:not(.dark) .text-neutral-400 { color: #64748b !important; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <!-- Logo -->
-        <a href="../index.html" class="text-lg sm:text-xl font-bold gradient-text">AUTOMACAO 2026</a>
-
-        <!-- Trilhas -->
-        <div class="flex items-center gap-2 sm:gap-4">
-          <a href="../trilha1-fundamentos/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-emerald-400 hover:border-emerald-500/50 font-medium text-xs sm:text-sm transition-all">
-            <span>📚</span>
-            <span class="hidden sm:inline">Trilha 1</span>
-          </a>
-          <a href="../trilha2-implementacao/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-blue-400 hover:border-blue-500/50 font-medium text-xs sm:text-sm transition-all">
-            <span>🔧</span>
-            <span class="hidden sm:inline">Trilha 2</span>
-          </a>
-          <a href="index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-purple-500/20 border-2 border-purple-500 text-purple-400 font-semibold text-xs sm:text-sm transition-all">
-            <span>🚀</span>
-            <span class="hidden sm:inline">Trilha 3</span>
-          </a>
-        </div>
-
-        <!-- Modulo -->
-        <span class="text-purple-400 font-semibold text-sm">3.1</span>
-      </div>
-    </div>
-  </nav>
-
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <span class="inline-block px-4 py-2 bg-purple-500/20 text-purple-400 rounded-full text-sm font-semibold mb-4">
-        MODULO 3.1 - MAESTRIA
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-bold mb-4">AI Agents: Quando e Por Que</h1>
-      <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
-        Sistemas autonomos orientados a objetivos - o nivel mais alto da piramide
-      </p>
-    </div>
-
-    <!-- Imagem Principal -->
-    <section class="mb-12">
-      <div class="rounded-2xl overflow-hidden border border-dark-600">
-        <img src="../assets/images/ai-agent-exemplo.jpg" alt="Exemplo de AI Agent" class="w-full h-auto">
-      </div>
-      <p class="text-center text-neutral-500 text-sm mt-3">AI Agent: Sistema autonomo que decide seu proprio caminho para atingir o objetivo</p>
-    </section>
-
-    <!-- Stats -->
-    <div class="grid grid-cols-3 gap-4 mb-12">
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-purple-400">Topo</div>
-        <div class="text-xs text-neutral-400">Da Piramide</div>
-      </div>
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-purple-400">10%</div>
-        <div class="text-xs text-neutral-400">Dos Casos</div>
-      </div>
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-purple-400">Max</div>
-        <div class="text-xs text-neutral-400">Complexidade</div>
-      </div>
-    </div>
-
-    <!-- O que sao AI Agents -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-2xl p-8 border border-purple-500/30">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🤖</span>
-          <div>
-            <h2 class="text-2xl font-bold text-purple-400">O que sao AI Agents?</h2>
-            <p class="text-neutral-400">A definicao que importa</p>
-          </div>
-        </div>
-
-        <p class="text-lg text-neutral-300 mb-6">
-          AI Agents sao sistemas <strong class="text-purple-400">AUTONOMOS</strong> que trabalham em direcao a um objetivo de forma <strong class="text-purple-400">INDEPENDENTE</strong>. Diferente de workflows que seguem um caminho pre-definido, agents decidem dinamicamente qual sera o proximo passo.
-        </p>
-
-        <div class="bg-dark-700/50 rounded-xl p-6 mb-6">
-          <p class="text-neutral-200 text-lg font-semibold mb-4">Caracteristicas de um AI Agent:</p>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="flex items-start">
-              <span class="text-purple-400 mr-2">🎯</span>
-              <div>
-                <span class="text-purple-400 font-semibold">Orientado a Objetivo</span>
-                <p class="text-neutral-400 text-sm">Recebe um objetivo, nao uma lista de passos</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <span class="text-purple-400 mr-2">🧠</span>
-              <div>
-                <span class="text-purple-400 font-semibold">Raciocinio</span>
-                <p class="text-neutral-400 text-sm">Decide o que fazer e em qual ordem</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <span class="text-purple-400 mr-2">🔧</span>
-              <div>
-                <span class="text-purple-400 font-semibold">Uso de Ferramentas</span>
-                <p class="text-neutral-400 text-sm">Escolhe quais ferramentas usar e quando</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <span class="text-purple-400 mr-2">🔄</span>
-              <div>
-                <span class="text-purple-400 font-semibold">Adaptacao</span>
-                <p class="text-neutral-400 text-sm">Ajusta plano com base em resultados</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-dark-700/50 rounded-xl p-6">
-          <blockquote class="border-l-4 border-purple-500 pl-4 italic text-neutral-300">
-            "Um agent nao segue instrucoes - ele entende o objetivo e decide sozinho como chegar la."
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- Workflow vs Agent -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">⚖️</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Workflow vs Agent: A Diferenca Crucial</h2>
-            <p class="text-neutral-400">Previsibilidade vs Autonomia</p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6 mb-6">
-          <div class="bg-blue-900/20 p-6 rounded-xl border border-blue-500/30">
-            <div class="text-center mb-4">
-              <span class="text-4xl">⚙️</span>
-              <h3 class="text-xl font-bold text-blue-400 mt-2">AI Workflow</h3>
-            </div>
-            <ul class="space-y-3 text-neutral-300">
-              <li class="flex items-start">
-                <span class="text-blue-400 mr-2">•</span>
-                <span>Voce define os passos</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-blue-400 mr-2">•</span>
-                <span>Caminho fixo e previsivel</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-blue-400 mr-2">•</span>
-                <span>IA decide em pontos especificos</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-blue-400 mr-2">•</span>
-                <span>Custo previsivel</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-blue-400 mr-2">•</span>
-                <span>Debug facil</span>
-              </li>
-            </ul>
-            <div class="mt-4 p-3 bg-blue-900/30 rounded-lg text-center">
-              <p class="text-blue-400 font-semibold">A→B→C→D (sempre)</p>
-            </div>
-          </div>
-
-          <div class="bg-purple-900/20 p-6 rounded-xl border border-purple-500/30">
-            <div class="text-center mb-4">
-              <span class="text-4xl">🤖</span>
-              <h3 class="text-xl font-bold text-purple-400 mt-2">AI Agent</h3>
-            </div>
-            <ul class="space-y-3 text-neutral-300">
-              <li class="flex items-start">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Agent decide os passos</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Caminho dinamico</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>IA controla todo o fluxo</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Custo variavel</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-purple-400 mr-2">•</span>
-                <span>Debug complexo</span>
-              </li>
-            </ul>
-            <div class="mt-4 p-3 bg-purple-900/30 rounded-lg text-center">
-              <p class="text-purple-400 font-semibold">A→?→?→? (depende)</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-yellow-900/20 rounded-xl p-4 border border-yellow-500/30">
-          <p class="text-yellow-400 font-semibold mb-1">A pergunta-chave:</p>
-          <p class="text-neutral-300">"A ordem das operacoes e fixa?" Se SIM, use Workflow. Se NAO (o agent precisa decidir), use Agent.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Regra dos Tokens -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">💰</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">A Regra dos Tokens Desperdicados</h2>
-            <p class="text-neutral-400">Por que agents custam mais</p>
-          </div>
-        </div>
-
-        <div class="bg-gradient-to-r from-red-900/20 to-orange-900/20 rounded-xl p-6 mb-6 border border-red-500/30">
-          <p class="text-2xl font-bold text-center text-red-400 mb-2">
-            "Nao use agents para processos lineares"
-          </p>
-          <p class="text-neutral-300 text-center">
-            E desperdicar tokens com raciocinio desnecessario
-          </p>
-        </div>
-
-        <div class="bg-dark-700/50 rounded-xl p-6 mb-6">
-          <h4 class="font-bold text-neutral-200 mb-4">Por que agents custam mais:</h4>
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">1</div>
-              <div>
-                <h5 class="font-semibold text-red-400">Tokens de raciocinio</h5>
-                <p class="text-neutral-400 text-sm">Cada decisao do agent consome tokens para "pensar"</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">2</div>
-              <div>
-                <h5 class="font-semibold text-red-400">Multiplas chamadas</h5>
-                <p class="text-neutral-400 text-sm">Agent pode precisar de varias iteracoes para completar</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">3</div>
-              <div>
-                <h5 class="font-semibold text-red-400">Contexto crescente</h5>
-                <p class="text-neutral-400 text-sm">Historico das acoes aumenta tokens por chamada</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-emerald-900/10 p-4 rounded-xl border border-emerald-500/20">
-            <h4 class="font-bold text-emerald-400 mb-2">Workflow: Custo fixo</h4>
-            <p class="text-neutral-300 text-sm">1 chamada de classificacao = ~$0.001</p>
-            <p class="text-neutral-400 text-xs mt-1">Previsivel e otimizavel</p>
-          </div>
-          <div class="bg-red-900/10 p-4 rounded-xl border border-red-500/20">
-            <h4 class="font-bold text-red-400 mb-2">Agent: Custo variavel</h4>
-            <p class="text-neutral-300 text-sm">5-20 chamadas por tarefa = ~$0.05-0.20</p>
-            <p class="text-neutral-400 text-xs mt-1">50-200x mais caro!</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quando Usar -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">✅</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Quando Usar um AI Agent?</h2>
-            <p class="text-neutral-400">Os 4 criterios para decidir</p>
-          </div>
-        </div>
-
-        <div class="space-y-4 mb-6">
-          <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30">
-            <div class="flex items-center mb-2">
-              <span class="text-purple-400 font-bold mr-3">1.</span>
-              <h4 class="font-bold text-purple-400">Ordem das operacoes e dinamica</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">O agent precisa decidir o que fazer em seguida baseado no resultado anterior.</p>
-            <p class="text-neutral-500 text-xs mt-2">Ex: Pesquisar → Analisar → Decidir se precisa pesquisar mais ou concluir</p>
-          </div>
-
-          <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30">
-            <div class="flex items-center mb-2">
-              <span class="text-purple-400 font-bold mr-3">2.</span>
-              <h4 class="font-bold text-purple-400">Etapas podem ser puladas ou repetidas</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">Nem sempre todas as etapas sao necessarias - depende do contexto.</p>
-            <p class="text-neutral-500 text-xs mt-2">Ex: Se a informacao ja existe, pular busca e ir direto para analise</p>
-          </div>
-
-          <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30">
-            <div class="flex items-center mb-2">
-              <span class="text-purple-400 font-bold mr-3">3.</span>
-              <h4 class="font-bold text-purple-400">Numero de iteracoes e variavel</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">As vezes resolve em 2 passos, as vezes precisa de 10.</p>
-            <p class="text-neutral-500 text-xs mt-2">Ex: Resolver um bug pode precisar de multiplas tentativas</p>
-          </div>
-
-          <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30">
-            <div class="flex items-center mb-2">
-              <span class="text-purple-400 font-bold mr-3">4.</span>
-              <h4 class="font-bold text-purple-400">Decisoes dependem de contexto complexo</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">A decisao nao pode ser simplificada em if/then.</p>
-            <p class="text-neutral-500 text-xs mt-2">Ex: Analisar documentos e decidir qual abordagem tomar</p>
-          </div>
-        </div>
-
-        <div class="bg-emerald-900/20 rounded-xl p-4 border border-emerald-500/30">
-          <p class="text-emerald-400 font-semibold mb-1">Regra pratica:</p>
-          <p class="text-neutral-300 text-sm">Se voce consegue desenhar um fluxograma fixo, use Workflow. Se o fluxograma tem muitos "depende", considere Agent.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Capacidades -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🛠️</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Capacidades de um Agent</h2>
-            <p class="text-neutral-400">O que um agent pode fazer</p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-4 mb-6">
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">👁️</span>
-              <h4 class="font-bold text-purple-400">Perceber</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">Receber informacoes do ambiente, ler dados, analisar contexto.</p>
-          </div>
-
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">🧠</span>
-              <h4 class="font-bold text-blue-400">Raciocinar</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">Analisar opcoes, planejar proximos passos, tomar decisoes.</p>
-          </div>
-
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">⚡</span>
-              <h4 class="font-bold text-emerald-400">Agir</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">Executar ferramentas, chamar APIs, modificar dados.</p>
-          </div>
-
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">🔄</span>
-              <h4 class="font-bold text-yellow-400">Adaptar</h4>
-            </div>
-            <p class="text-neutral-300 text-sm">Ajustar plano baseado em feedback e resultados.</p>
-          </div>
-        </div>
-
-        <div class="bg-dark-700/50 rounded-xl p-6">
-          <h4 class="font-bold text-neutral-200 mb-4">Ciclo de um Agent:</h4>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <span class="bg-purple-500/20 text-purple-400 px-4 py-2 rounded-lg font-semibold">Objetivo</span>
-            <span class="text-neutral-500">→</span>
-            <span class="bg-blue-500/20 text-blue-400 px-4 py-2 rounded-lg font-semibold">Planeja</span>
-            <span class="text-neutral-500">→</span>
-            <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-lg font-semibold">Executa</span>
-            <span class="text-neutral-500">→</span>
-            <span class="bg-yellow-500/20 text-yellow-400 px-4 py-2 rounded-lg font-semibold">Avalia</span>
-            <span class="text-neutral-500">→</span>
-            <span class="bg-purple-500/20 text-purple-400 px-4 py-2 rounded-lg font-semibold">Repete?</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trade-offs -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">⚠️</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Trade-offs de Complexidade</h2>
-            <p class="text-neutral-400">O que voce ganha e perde</p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="space-y-4">
-            <h4 class="font-bold text-emerald-400 flex items-center">
-              <span class="mr-2">✓</span> Vantagens de Agents:
-            </h4>
-            <ul class="space-y-3 text-neutral-300">
-              <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20">
-                <strong class="text-emerald-400">Flexibilidade</strong> - adapta a situacoes imprevistas
-              </li>
-              <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20">
-                <strong class="text-emerald-400">Autonomia</strong> - menos intervencao humana
-              </li>
-              <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20">
-                <strong class="text-emerald-400">Tarefas complexas</strong> - resolve problemas multifacetados
-              </li>
-              <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20">
-                <strong class="text-emerald-400">Raciocinio</strong> - pode "pensar" antes de agir
-              </li>
-            </ul>
-          </div>
-
-          <div class="space-y-4">
-            <h4 class="font-bold text-red-400 flex items-center">
-              <span class="mr-2">✗</span> Desvantagens de Agents:
-            </h4>
-            <ul class="space-y-3 text-neutral-300">
-              <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20">
-                <strong class="text-red-400">Custo alto</strong> - multiplas chamadas de LLM
-              </li>
-              <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20">
-                <strong class="text-red-400">Imprevisibilidade</strong> - resultados podem variar
-              </li>
-              <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20">
-                <strong class="text-red-400">Debug dificil</strong> - rastrear decisoes e complexo
-              </li>
-              <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20">
-                <strong class="text-red-400">Latencia</strong> - mais lento que workflows
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resumo -->
-    <section class="mb-12">
-      <div class="bg-primary/10 rounded-2xl p-8 border border-primary/30">
-        <h2 class="text-2xl font-bold gradient-text mb-6 text-center">Resumo do Modulo</h2>
-
-        <div class="space-y-4 mb-8">
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-purple-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">AI Agents sao sistemas AUTONOMOS orientados a OBJETIVOS</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-purple-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Diferem de Workflows: caminho dinamico vs fixo</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-purple-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Custam 50-200x mais que workflows - use com criterio</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-purple-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Use quando a ordem das operacoes e dinamica</span>
-          </div>
-          <div class="flex items-center bg-dark-800/50 p-4 rounded-lg">
-            <span class="text-purple-400 mr-3 text-xl">✓</span>
-            <span class="text-neutral-200">Capacidades: Perceber, Raciocinar, Agir, Adaptar</span>
-          </div>
-        </div>
-
-        <div class="bg-dark-800 rounded-xl p-6 text-center">
-          <p class="text-2xl font-bold gradient-text mb-2">Proximo Passo</p>
-          <p class="text-xl text-neutral-200">Aprenda a arquitetura e componentes de um agent!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Navegacao -->
-    <div class="flex justify-between items-center pt-8 border-t border-dark-700">
-      <a href="index.html" class="flex items-center text-neutral-400 hover:text-primary transition-colors">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Voltar para Trilha
-      </a>
-      <a href="modulo-3-2.html" class="flex items-center px-6 py-3 bg-purple-500 text-white rounded-lg font-semibold hover:bg-purple-600 transition-colors">
-        Proximo: Arquitetura
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-dark-900 border-t border-dark-700 py-8">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 text-sm">Automacao 2026 - Modulo 3.1: AI Agents - Quando e Por Que</p>
-    </div>
-  </footer>
-
-  <script>
-    if (localStorage.getItem('color-theme') === 'light') {
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.gradient-text{background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#f8fafc!important}html:not(.dark) .bg-dark-800{background-color:#fff!important}html:not(.dark) .bg-dark-700{background-color:#f1f5f9!important}html:not(.dark) .border-dark-600{border-color:#e2e8f0!important}html:not(.dark) .border-dark-700{border-color:#e2e8f0!important}html:not(.dark) .text-neutral-100{color:#1e293b!important}html:not(.dark) .text-neutral-200{color:#334155!important}html:not(.dark) .text-neutral-300{color:#475569!important}html:not(.dark) .text-neutral-400{color:#64748b!important}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <a href="../index.html" class="text-lg sm:text-xl font-bold gradient-text">AUTOMACAO 2026</a> <div class="flex items-center gap-2 sm:gap-4"> <a href="../trilha1-fundamentos/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-emerald-400 hover:border-emerald-500/50 font-medium text-xs sm:text-sm transition-all"> <span>📚</span> <span class="hidden sm:inline">Trilha 1</span> </a> <a href="../trilha2-implementacao/index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-dark-700 border-2 border-transparent text-neutral-400 hover:text-blue-400 hover:border-blue-500/50 font-medium text-xs sm:text-sm transition-all"> <span>🔧</span> <span class="hidden sm:inline">Trilha 2</span> </a> <a href="index.html" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-full bg-purple-500/20 border-2 border-purple-500 text-purple-400 font-semibold text-xs sm:text-sm transition-all"> <span>🚀</span> <span class="hidden sm:inline">Trilha 3</span> </a> </div> <span class="text-purple-400 font-semibold text-sm">3.1</span> </div> </div> </nav> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="text-center mb-12"> <span class="inline-block px-4 py-2 bg-purple-500/20 text-purple-400 rounded-full text-sm font-semibold mb-4"> MODULO 3.1 - MAESTRIA </span> <h1 class="text-4xl sm:text-5xl font-bold mb-4">AI Agents: Quando e Por Que</h1> <p class="text-xl text-neutral-400 max-w-2xl mx-auto"> Sistemas autonomos orientados a objetivos - o nivel mais alto da piramide </p> </div> <section class="mb-12"> <div class="rounded-2xl overflow-hidden border border-dark-600"> <img src="../assets/images/ai-agent-exemplo.jpg" alt="Exemplo de AI Agent" class="w-full h-auto"> </div> <p class="text-center text-neutral-500 text-sm mt-3">AI Agent: Sistema autonomo que decide seu proprio caminho para atingir o objetivo</p> </section> <div class="grid grid-cols-3 gap-4 mb-12"> <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"> <div class="text-2xl font-bold text-purple-400">Topo</div> <div class="text-xs text-neutral-400">Da Piramide</div> </div> <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"> <div class="text-2xl font-bold text-purple-400">10%</div> <div class="text-xs text-neutral-400">Dos Casos</div> </div> <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"> <div class="text-2xl font-bold text-purple-400">Max</div> <div class="text-xs text-neutral-400">Complexidade</div> </div> </div> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-2xl p-8 border border-purple-500/30"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">🤖</span> <div> <h2 class="text-2xl font-bold text-purple-400">O que sao AI Agents?</h2> <p class="text-neutral-400">A definicao que importa</p> </div> </div> <p class="text-lg text-neutral-300 mb-6"> AI Agents sao sistemas <strong class="text-purple-400">AUTONOMOS</strong> que trabalham em direcao a um objetivo de forma <strong class="text-purple-400">INDEPENDENTE</strong>. Diferente de workflows que seguem um caminho pre-definido, agents decidem dinamicamente qual sera o proximo passo. </p> <div class="bg-dark-700/50 rounded-xl p-6 mb-6"> <p class="text-neutral-200 text-lg font-semibold mb-4">Caracteristicas de um AI Agent:</p> <div class="grid md:grid-cols-2 gap-4"> <div class="flex items-start"> <span class="text-purple-400 mr-2">🎯</span> <div> <span class="text-purple-400 font-semibold">Orientado a Objetivo</span> <p class="text-neutral-400 text-sm">Recebe um objetivo, nao uma lista de passos</p> </div> </div> <div class="flex items-start"> <span class="text-purple-400 mr-2">🧠</span> <div> <span class="text-purple-400 font-semibold">Raciocinio</span> <p class="text-neutral-400 text-sm">Decide o que fazer e em qual ordem</p> </div> </div> <div class="flex items-start"> <span class="text-purple-400 mr-2">🔧</span> <div> <span class="text-purple-400 font-semibold">Uso de Ferramentas</span> <p class="text-neutral-400 text-sm">Escolhe quais ferramentas usar e quando</p> </div> </div> <div class="flex items-start"> <span class="text-purple-400 mr-2">🔄</span> <div> <span class="text-purple-400 font-semibold">Adaptacao</span> <p class="text-neutral-400 text-sm">Ajusta plano com base em resultados</p> </div> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6"> <blockquote class="border-l-4 border-purple-500 pl-4 italic text-neutral-300"> "Um agent nao segue instrucoes - ele entende o objetivo e decide sozinho como chegar la." </blockquote> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">⚖️</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Workflow vs Agent: A Diferenca Crucial</h2> <p class="text-neutral-400">Previsibilidade vs Autonomia</p> </div> </div> <div class="grid md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 p-6 rounded-xl border border-blue-500/30"> <div class="text-center mb-4"> <span class="text-4xl">⚙️</span> <h3 class="text-xl font-bold text-blue-400 mt-2">AI Workflow</h3> </div> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start"> <span class="text-blue-400 mr-2">•</span> <span>Voce define os passos</span> </li> <li class="flex items-start"> <span class="text-blue-400 mr-2">•</span> <span>Caminho fixo e previsivel</span> </li> <li class="flex items-start"> <span class="text-blue-400 mr-2">•</span> <span>IA decide em pontos especificos</span> </li> <li class="flex items-start"> <span class="text-blue-400 mr-2">•</span> <span>Custo previsivel</span> </li> <li class="flex items-start"> <span class="text-blue-400 mr-2">•</span> <span>Debug facil</span> </li> </ul> <div class="mt-4 p-3 bg-blue-900/30 rounded-lg text-center"> <p class="text-blue-400 font-semibold">A→B→C→D (sempre)</p> </div> </div> <div class="bg-purple-900/20 p-6 rounded-xl border border-purple-500/30"> <div class="text-center mb-4"> <span class="text-4xl">🤖</span> <h3 class="text-xl font-bold text-purple-400 mt-2">AI Agent</h3> </div> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start"> <span class="text-purple-400 mr-2">•</span> <span>Agent decide os passos</span> </li> <li class="flex items-start"> <span class="text-purple-400 mr-2">•</span> <span>Caminho dinamico</span> </li> <li class="flex items-start"> <span class="text-purple-400 mr-2">•</span> <span>IA controla todo o fluxo</span> </li> <li class="flex items-start"> <span class="text-purple-400 mr-2">•</span> <span>Custo variavel</span> </li> <li class="flex items-start"> <span class="text-purple-400 mr-2">•</span> <span>Debug complexo</span> </li> </ul> <div class="mt-4 p-3 bg-purple-900/30 rounded-lg text-center"> <p class="text-purple-400 font-semibold">A→?→?→? (depende)</p> </div> </div> </div> <div class="bg-yellow-900/20 rounded-xl p-4 border border-yellow-500/30"> <p class="text-yellow-400 font-semibold mb-1">A pergunta-chave:</p> <p class="text-neutral-300">"A ordem das operacoes e fixa?" Se SIM, use Workflow. Se NAO (o agent precisa decidir), use Agent.</p> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">💰</span> <div> <h2 class="text-2xl font-bold text-neutral-100">A Regra dos Tokens Desperdicados</h2> <p class="text-neutral-400">Por que agents custam mais</p> </div> </div> <div class="bg-gradient-to-r from-red-900/20 to-orange-900/20 rounded-xl p-6 mb-6 border border-red-500/30"> <p class="text-2xl font-bold text-center text-red-400 mb-2"> "Nao use agents para processos lineares" </p> <p class="text-neutral-300 text-center"> E desperdicar tokens com raciocinio desnecessario </p> </div> <div class="bg-dark-700/50 rounded-xl p-6 mb-6"> <h4 class="font-bold text-neutral-200 mb-4">Por que agents custam mais:</h4> <div class="space-y-4"> <div class="flex items-start"> <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">1</div> <div> <h5 class="font-semibold text-red-400">Tokens de raciocinio</h5> <p class="text-neutral-400 text-sm">Cada decisao do agent consome tokens para "pensar"</p> </div> </div> <div class="flex items-start"> <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">2</div> <div> <h5 class="font-semibold text-red-400">Multiplas chamadas</h5> <p class="text-neutral-400 text-sm">Agent pode precisar de varias iteracoes para completar</p> </div> </div> <div class="flex items-start"> <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">3</div> <div> <h5 class="font-semibold text-red-400">Contexto crescente</h5> <p class="text-neutral-400 text-sm">Historico das acoes aumenta tokens por chamada</p> </div> </div> </div> </div> <div class="grid md:grid-cols-2 gap-4"> <div class="bg-emerald-900/10 p-4 rounded-xl border border-emerald-500/20"> <h4 class="font-bold text-emerald-400 mb-2">Workflow: Custo fixo</h4> <p class="text-neutral-300 text-sm">1 chamada de classificacao = ~$0.001</p> <p class="text-neutral-400 text-xs mt-1">Previsivel e otimizavel</p> </div> <div class="bg-red-900/10 p-4 rounded-xl border border-red-500/20"> <h4 class="font-bold text-red-400 mb-2">Agent: Custo variavel</h4> <p class="text-neutral-300 text-sm">5-20 chamadas por tarefa = ~$0.05-0.20</p> <p class="text-neutral-400 text-xs mt-1">50-200x mais caro!</p> </div> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">✅</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Quando Usar um AI Agent?</h2> <p class="text-neutral-400">Os 4 criterios para decidir</p> </div> </div> <div class="space-y-4 mb-6"> <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30"> <div class="flex items-center mb-2"> <span class="text-purple-400 font-bold mr-3">1.</span> <h4 class="font-bold text-purple-400">Ordem das operacoes e dinamica</h4> </div> <p class="text-neutral-300 text-sm">O agent precisa decidir o que fazer em seguida baseado no resultado anterior.</p> <p class="text-neutral-500 text-xs mt-2">Ex: Pesquisar → Analisar → Decidir se precisa pesquisar mais ou concluir</p> </div> <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30"> <div class="flex items-center mb-2"> <span class="text-purple-400 font-bold mr-3">2.</span> <h4 class="font-bold text-purple-400">Etapas podem ser puladas ou repetidas</h4> </div> <p class="text-neutral-300 text-sm">Nem sempre todas as etapas sao necessarias - depende do contexto.</p> <p class="text-neutral-500 text-xs mt-2">Ex: Se a informacao ja existe, pular busca e ir direto para analise</p> </div> <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30"> <div class="flex items-center mb-2"> <span class="text-purple-400 font-bold mr-3">3.</span> <h4 class="font-bold text-purple-400">Numero de iteracoes e variavel</h4> </div> <p class="text-neutral-300 text-sm">As vezes resolve em 2 passos, as vezes precisa de 10.</p> <p class="text-neutral-500 text-xs mt-2">Ex: Resolver um bug pode precisar de multiplas tentativas</p> </div> <div class="bg-purple-900/20 p-5 rounded-xl border border-purple-500/30"> <div class="flex items-center mb-2"> <span class="text-purple-400 font-bold mr-3">4.</span> <h4 class="font-bold text-purple-400">Decisoes dependem de contexto complexo</h4> </div> <p class="text-neutral-300 text-sm">A decisao nao pode ser simplificada em if/then.</p> <p class="text-neutral-500 text-xs mt-2">Ex: Analisar documentos e decidir qual abordagem tomar</p> </div> </div> <div class="bg-emerald-900/20 rounded-xl p-4 border border-emerald-500/30"> <p class="text-emerald-400 font-semibold mb-1">Regra pratica:</p> <p class="text-neutral-300 text-sm">Se voce consegue desenhar um fluxograma fixo, use Workflow. Se o fluxograma tem muitos "depende", considere Agent.</p> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">🛠️</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Capacidades de um Agent</h2> <p class="text-neutral-400">O que um agent pode fazer</p> </div> </div> <div class="grid md:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">👁️</span> <h4 class="font-bold text-purple-400">Perceber</h4> </div> <p class="text-neutral-300 text-sm">Receber informacoes do ambiente, ler dados, analisar contexto.</p> </div> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">🧠</span> <h4 class="font-bold text-blue-400">Raciocinar</h4> </div> <p class="text-neutral-300 text-sm">Analisar opcoes, planejar proximos passos, tomar decisoes.</p> </div> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">⚡</span> <h4 class="font-bold text-emerald-400">Agir</h4> </div> <p class="text-neutral-300 text-sm">Executar ferramentas, chamar APIs, modificar dados.</p> </div> <div class="bg-dark-700/50 rounded-xl p-5"> <div class="flex items-center mb-3"> <span class="text-2xl mr-3">🔄</span> <h4 class="font-bold text-yellow-400">Adaptar</h4> </div> <p class="text-neutral-300 text-sm">Ajustar plano baseado em feedback e resultados.</p> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6"> <h4 class="font-bold text-neutral-200 mb-4">Ciclo de um Agent:</h4> <div class="flex flex-wrap items-center justify-center gap-3"> <span class="bg-purple-500/20 text-purple-400 px-4 py-2 rounded-lg font-semibold">Objetivo</span> <span class="text-neutral-500">→</span> <span class="bg-blue-500/20 text-blue-400 px-4 py-2 rounded-lg font-semibold">Planeja</span> <span class="text-neutral-500">→</span> <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-lg font-semibold">Executa</span> <span class="text-neutral-500">→</span> <span class="bg-yellow-500/20 text-yellow-400 px-4 py-2 rounded-lg font-semibold">Avalia</span> <span class="text-neutral-500">→</span> <span class="bg-purple-500/20 text-purple-400 px-4 py-2 rounded-lg font-semibold">Repete?</span> </div> </div> </div> </section> <section class="mb-12"> <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <div class="flex items-center mb-6"> <span class="text-4xl mr-4">⚠️</span> <div> <h2 class="text-2xl font-bold text-neutral-100">Trade-offs de Complexidade</h2> <p class="text-neutral-400">O que voce ganha e perde</p> </div> </div> <div class="grid md:grid-cols-2 gap-6"> <div class="space-y-4"> <h4 class="font-bold text-emerald-400 flex items-center"> <span class="mr-2">✓</span> Vantagens de Agents: </h4> <ul class="space-y-3 text-neutral-300"> <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20"> <strong class="text-emerald-400">Flexibilidade</strong> - adapta a situacoes imprevistas </li> <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20"> <strong class="text-emerald-400">Autonomia</strong> - menos intervencao humana </li> <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20"> <strong class="text-emerald-400">Tarefas complexas</strong> - resolve problemas multifacetados </li> <li class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-500/20"> <strong class="text-emerald-400">Raciocinio</strong> - pode "pensar" antes de agir </li> </ul> </div> <div class="space-y-4"> <h4 class="font-bold text-red-400 flex items-center"> <span class="mr-2">✗</span> Desvantagens de Agents: </h4> <ul class="space-y-3 text-neutral-300"> <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20"> <strong class="text-red-400">Custo alto</strong> - multiplas chamadas de LLM </li> <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20"> <strong class="text-red-400">Imprevisibilidade</strong> - resultados podem variar </li> <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20"> <strong class="text-red-400">Debug dificil</strong> - rastrear decisoes e complexo </li> <li class="bg-red-900/10 p-3 rounded-lg border border-red-500/20"> <strong class="text-red-400">Latencia</strong> - mais lento que workflows </li> </ul> </div> </div> </div> </section> <section class="mb-12"> <div class="bg-primary/10 rounded-2xl p-8 border border-primary/30"> <h2 class="text-2xl font-bold gradient-text mb-6 text-center">Resumo do Modulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-purple-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">AI Agents sao sistemas AUTONOMOS orientados a OBJETIVOS</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-purple-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Diferem de Workflows: caminho dinamico vs fixo</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-purple-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Custam 50-200x mais que workflows - use com criterio</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-purple-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Use quando a ordem das operacoes e dinamica</span> </div> <div class="flex items-center bg-dark-800/50 p-4 rounded-lg"> <span class="text-purple-400 mr-3 text-xl">✓</span> <span class="text-neutral-200">Capacidades: Perceber, Raciocinar, Agir, Adaptar</span> </div> </div> <div class="bg-dark-800 rounded-xl p-6 text-center"> <p class="text-2xl font-bold gradient-text mb-2">Proximo Passo</p> <p class="text-xl text-neutral-200">Aprenda a arquitetura e componentes de um agent!</p> </div> </div> </section> <div class="flex justify-between items-center pt-8 border-t border-dark-700"> <a href="index.html" class="flex items-center text-neutral-400 hover:text-primary transition-colors"> <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> Voltar para Trilha </a> <a href="modulo-3-2.html" class="flex items-center px-6 py-3 bg-purple-500 text-white rounded-lg font-semibold hover:bg-purple-600 transition-colors"> Proximo: Arquitetura <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </main> <footer class="bg-dark-900 border-t border-dark-700 py-8"> <div class="max-w-4xl mx-auto px-4 text-center"> <p class="text-neutral-500 text-sm">Automacao 2026 - Modulo 3.1: AI Agents - Quando e Por Que</p> </div> </footer> <script> if (localStorage.getItem('color-theme') === 'light') {
       document.documentElement.classList.remove('dark');
     } else {
       document.documentElement.classList.add('dark');
+    } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-  </script>
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,6 +1,6 @@
 ## Ideia central
 
-O autor defende que AI Agents estêo sendo usados em excesso e, muitas vezes, nêo sêo a melhor soluçêo. O foco deve ser resolver problemas de forma eficiente, escolhendo o nível certo de complexidade, e nêo “construir agentes por construir”.
+O autor defende que AI Agents estão sendo usados em excesso e, muitas vezes, não são a melhor solução. O foco deve ser resolver problemas de forma eficiente, escolhendo o nível certo de complexidade, e não “construir agentes por construir”.
 
 Ele apresenta um modelo em forma de pirâmide com 4 camadas de sistemas de IA, indo do mais simples ao mais complexo.
 
@@ -10,7 +10,7 @@ Ele apresenta um modelo em forma de pirâmide com 4 camadas de sistemas de IA, i
 
 ### 1. Custom GPTs / Projetos na Nuvem / Gems (Base da pirâmide)
 
-O que sêo:
+O que são:
 
 * Assistentes conversacionais configurados com:
 
@@ -27,39 +27,39 @@ Características principais:
 
 Quando usar:
 
-* Tarefas repetitivas com necessidade de revisêo humana.
+* Tarefas repetitivas com necessidade de revisão humana.
 * Processos criativos ou iterativos.
 * Exemplo do vídeo: gerar guias de setup para vídeos do YouTube, com ajustes manuais rápidos.
 
 ---
 
-### 2. Automaçêo Simples (sem IA)
+### 2. Automação Simples (sem IA)
 
 O que é:
 
 * Fluxos automáticos baseados em regras fixas do tipo if/then.
-* Zero raciocínio ou interpretaçêo.
+* Zero raciocínio ou interpretação.
 
 Características principais:
 
 * Totalmente previsível e determinístico.
 * Executa sempre o mesmo conjunto de passos.
-* Pode rodar em background (sem interaçêo humana).
+* Pode rodar em background (sem interação humana).
 
 Quando usar:
 
 * Processos claros, binários e objetivos.
-* Exemplo: gatilhos por horário, status “sucesso/erro”, finalizaçêo de gravaçêo, etc.
+* Exemplo: gatilhos por horário, status “sucesso/erro”, finalização de gravação, etc.
 
 Insight importante:
 
-* Cerca de 50% das automações em empresas nêo precisam de IA.
+* Cerca de 50% das automações em empresas não precisam de IA.
 
 ---
 
 ### 3. AI Workflows
 
-O que sêo:
+O que são:
 
 * Fluxos com ordem fixa de passos, mas que usam IA em pontos específicos.
 
@@ -74,10 +74,10 @@ Características principais:
 
 Exemplo do vídeo:
 
-* Classificaçêo automática de e-mails (suporte, financeiro, prioridade, etc.).
+* Classificação automática de e-mails (suporte, financeiro, prioridade, etc.).
 * Algo difícil de fazer apenas com regras fixas.
 
-Definiçêo-chave:
+Definição-chave:
 
 > Caminho fixo com decisões inteligentes.
 
@@ -85,21 +85,21 @@ Definiçêo-chave:
 
 ### 4. AI Agents (Topo da pirâmide)
 
-O que sêo:
+O que são:
 
 * Sistemas autônomos, orientados a objetivos.
 * Podem:
 
   * Perceber o ambiente
   * Decidir quais ferramentas usar
-  * Escolher a ordem de execuçêo
+  * Escolher a ordem de execução
   * Repetir passos
   * Lidar com exceções
 
 Características principais:
 
-* Alta complexidade, custo e manutençêo.
-* Nêo seguem um caminho fixo.
+* Alta complexidade, custo e manutenção.
+* Não seguem um caminho fixo.
 * Recebem um objetivo e “descobrem” como alcançá-lo.
 
 Exemplo do vídeo:
@@ -113,30 +113,30 @@ Exemplo do vídeo:
 
 Insight importante:
 
-* Mesmo agentes funcionam melhor quando suas ferramentas internas sêo workflows previsíveis.
+* Mesmo agentes funcionam melhor quando suas ferramentas internas são workflows previsíveis.
 
 ---
 
-## Como escolher o que construir (Fluxo de decisêo)
+## Como escolher o que construir (Fluxo de decisão)
 
 1. Preciso estar no loop toda vez?
 
    * Sim → Custom GPT
-   * Nêo → próxima pergunta
+   * Não → próxima pergunta
 
-2. Os passos sêo 100% baseados em lógica fixa?
+2. Os passos são 100% baseados em lógica fixa?
 
-   * Sim → Automaçêo simples
-   * Nêo → próxima pergunta
+   * Sim → Automação simples
+   * Não → próxima pergunta
 
 3. A ordem das operações é fixa e previsível?
 
    * Sim → AI Workflow
-   * Nêo → AI Agent
+   * Não → AI Agent
 
 ---
 
-## Exceçêo importante
+## Exceção importante
 
 Mesmo que a ordem pareça fixa, um AI Agent pode ser melhor quando:
 
@@ -148,14 +148,14 @@ Mesmo que a ordem pareça fixa, um AI Agent pode ser melhor quando:
 
 ## Mensagem final
 
-* Nêo existe resposta universal.
+* Não existe resposta universal.
 * O melhor sistema depende:
 
   * Do problema real
   * De como o processo humano funciona
-  * Do custo, manutençêo e escala desejados
+  * Do custo, manutenção e escala desejados
 * Muitas vezes você começa simples e escala para algo mais complexo depois (ou o contrário).
 
 ### Princípio-chave:
 
-> Seja um resolvedor de problemas, nêo um construtor de AI Agents.
+> Seja um resolvedor de problemas, não um construtor de AI Agents.

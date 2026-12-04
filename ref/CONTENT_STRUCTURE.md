@@ -1,6 +1,6 @@
 # Content Structure - TikTok Shop Academy 2025
 
-Documentaçêo da estrutura e metodologia de criaçêo de conteúdo para os módulos do curso.
+Documentação da estrutura e metodologia de criação de conteúdo para os módulos do curso.
 
 ---
 
@@ -12,18 +12,18 @@ Cada módulo segue uma estrutura pedagógica consistente:
 1. HEADER
    └── Badge da categoria
    └── Título com emoji
-   └── Descriçêo (1-2 linhas)
+   └── Descrição (1-2 linhas)
 
 2. STATS BANNER
    └── 3-5 métricas-chave do módulo
 
 3. CONCEITOS PRINCIPAIS (2-4 seções)
-   └── Cada conceito em seçêo própria
+   └── Cada conceito em seção própria
    └── Ordem: mais importante primeiro
 
 4. ELEMENTOS DE SUPORTE
    └── Exemplos práticos
-   └── Comparações (fazer/nêo fazer)
+   └── Comparações (fazer/não fazer)
    └── Dados e pesquisas
 
 5. RESUMO/CHECKLIST
@@ -33,19 +33,19 @@ Cada módulo segue uma estrutura pedagógica consistente:
 
 ---
 
-## 2. Anatomia de uma Seçêo de Conceito
+## 2. Anatomia de uma Seção de Conceito
 
-### 2.1 Estrutura Padrêo
+### 2.1 Estrutura Padrão
 
 ```
-SEÇêO DE CONCEITO
+SEÇão DE CONCEITO
 ├── Header (emoji + título + subtítulo)
-├── Parágrafo de Introduçêo
-│   └── Explicaçêo do "O QUÊ" e "POR QUÊ"
+├── Parágrafo de Introdução
+│   └── Explicação do "O QUÊ" e "POR QUÊ"
 ├── Box de Detalhamento
-│   └── Explicaçêo técnica/aprofundada
+│   └── Explicação técnica/aprofundada
 │   └── Diagramas visuais (se aplicável)
-├── Grid de Aplicaçêo
+├── Grid de Aplicação
 │   └── Coluna 1: Positivo/Fazer
 │   └── Coluna 2: Negativo/Evitar
 ├── Box de Dados/Pesquisa
@@ -59,11 +59,11 @@ SEÇêO DE CONCEITO
 ### 2.2 Exemplo Real (Módulo 2 - Algoritmo)
 
 ```
-SEÇêO: Watch Time
+SEÇão: Watch Time
 ├── Header: ⏱️ "A Métrica Rainha: Watch Time"
 ├── Intro: "O Watch Time Completion Rate é o fator mais importante..."
 ├── Box: Benchmarks visuais com barras de progresso
-│   └── <30% = Vermelho (distribuiçêo cortada)
+│   └── <30% = Vermelho (distribuição cortada)
 │   └── 30-50% = Amarelo (alcance limitado)
 │   └── 50-75% = Azul (bom desempenho)
 │   └── 75%+ = Verde (potencial viral)
@@ -94,7 +94,7 @@ SEÇêO: Watch Time
 
 ### 3.4 Box de Dica Prática
 - **Cor:** `primary/10` com borda `primary/30`
-- **Uso:** Aplicaçêo prática do conceito
+- **Uso:** Aplicação prática do conceito
 - **Elementos:** Lista numerada de passos
 
 ### 3.5 Box de Alerta/Importante
@@ -102,7 +102,7 @@ SEÇêO: Watch Time
 - **Uso:** Destacar pontos críticos
 - **Elementos:** Ícone + texto direto
 
-### 3.6 Grid de Comparaçêo
+### 3.6 Grid de Comparação
 - **Cores:** `emerald-900/20` vs `red-900/20`
 - **Uso:** Contrastar práticas corretas e incorretas
 - **Elementos:** Duas colunas com listas
@@ -117,7 +117,7 @@ SEÇêO: Watch Time
 ```
 ## Watch Time
 - Acima de 75% é bom
-- Mantenha a atençêo do espectador
+- Mantenha a atenção do espectador
 ```
 
 **DEPOIS (Enriquecido):**
@@ -125,7 +125,7 @@ SEÇêO: Watch Time
 ## ⏱️ A Métrica Rainha: Watch Time
 
 O Watch Time Completion Rate é o fator mais importante para o algoritmo.
-Nêo basta ter visualizações - você precisa que as pessoas assistam ATÉ O FINAL.
+Não basta ter visualizações - você precisa que as pessoas assistam ATÉ O FINAL.
 
 ### 📈 Benchmarks de Watch Time
 
@@ -147,27 +147,27 @@ Nêo basta ter visualizações - você precisa que as pessoas assistam ATÉ O FI
 Para cada conceito, adicionar:
 
 - [ ] **Contexto:** Por que isso importa?
-- [ ] **Explicaçêo técnica:** Como funciona?
-- [ ] **Visualizaçêo:** Diagrama, barra, timeline
+- [ ] **Explicação técnica:** Como funciona?
+- [ ] **Visualização:** Diagrama, barra, timeline
 - [ ] **Exemplos:** Casos reais, hooks prontos
-- [ ] **Comparaçêo:** Certo vs Errado
+- [ ] **Comparação:** Certo vs Errado
 - [ ] **Dados:** Estatísticas com fonte
-- [ ] **Aplicaçêo:** Como usar na prática
+- [ ] **Aplicação:** Como usar na prática
 
 ---
 
 ## 5. Padrões de Escrita
 
 ### 5.1 Tom de Voz
-- **Direto e prático:** Sem enrolaçêo
+- **Direto e prático:** Sem enrolação
 - **Conversacional:** Como se falasse com um amigo
-- **Confiante:** Afirmações claras, nêo "talvez" ou "pode ser"
+- **Confiante:** Afirmações claras, não "talvez" ou "pode ser"
 - **Empolgante:** Usar destaques em **negrito** para pontos-chave
 
 ### 5.2 Estrutura de Parágrafos
 - **Máximo 3-4 linhas** por parágrafo
 - **Primeira frase:** Conceito principal
-- **Restante:** Explicaçêo ou exemplo
+- **Restante:** Explicação ou exemplo
 - **Destaque:** Palavra-chave em **negrito** ou cor
 
 ### 5.3 Uso de Listas
@@ -196,25 +196,25 @@ Sempre incluir exemplos concretos e prontos para usar:
    └── Como funciona (técnico)
 
 2. Conceitos Secundários (2-3)
-   └── Cada um com sua seçêo
+   └── Cada um com sua seção
 
 3. Conexões
    └── Como os conceitos se relacionam
 
-4. Aplicaçêo
+4. Aplicação
    └── Resumo prático
-   └── Checklist de açêo
+   └── Checklist de ação
 ```
 
 ### 6.2 Módulo Técnico (ex: Tempo, Conteúdo)
 
 ```
 1. Framework/Estrutura Principal
-   └── Visêo geral
+   └── Visão geral
    └── Timeline/Blueprint visual
 
 2. Detalhamento por Parte
-   └── Cada seçêo do framework explicada
+   └── Cada seção do framework explicada
    └── Timing específico
 
 3. Técnicas Complementares
@@ -228,22 +228,22 @@ Sempre incluir exemplos concretos e prontos para usar:
 ### 6.3 Módulo Psicológico (ex: Gatilhos)
 
 ```
-1. Introduçêo à Psicologia
+1. Introdução à Psicologia
    └── Por que funciona no cérebro
    └── Dados de comportamento
 
-2. Cada Gatilho (seçêo própria)
+2. Cada Gatilho (seção própria)
    └── Nome + emoji identificador
    └── Como funciona no cérebro
    └── Tipos/variações
    └── Exemplos de hooks prontos
-   └── Dica de aplicaçêo
+   └── Dica de aplicação
 
 3. Combinações
    └── Como usar 2-3 gatilhos juntos
 
 4. Resumo em Tabela
-   └── Visêo geral de todos
+   └── Visão geral de todos
 ```
 
 ### 6.4 Módulo Prático (ex: Roteiros)
@@ -253,8 +253,8 @@ Sempre incluir exemplos concretos e prontos para usar:
    └── Passos para adaptar
    └── Legenda de símbolos
 
-2. Roteiros por Nicho (1 seçêo cada)
-   └── Header com duraçêo e formato
+2. Roteiros por Nicho (1 seção cada)
+   └── Header com duração e formato
    └── Tags de hook e gatilhos usados
    └── Timeline detalhada segundo a segundo
    └── Dicas específicas do nicho
@@ -285,23 +285,23 @@ Usar para processos sequenciais:
 Usar para mostrar processos:
 
 ```
-📱 Upload → 🧪 Teste (300-500 views) → 📊 Avaliaçêo → 🚀 Escala
+📱 Upload → 🧪 Teste (300-500 views) → 📊 Avaliação → 🚀 Escala
 ```
 
 ### 7.3 Barras de Progresso
 Usar para benchmarks e comparações:
 
 ```
-<30%  [████░░░░░░░░░░░░░░░░] Distribuiçêo cortada
+<30%  [████░░░░░░░░░░░░░░░░] Distribuição cortada
 75%+  [████████████████████] Potencial viral
 ```
 
-### 7.4 Grid de Comparaçêo
+### 7.4 Grid de Comparação
 Usar para contrastar opções:
 
 ```
 ┌─────────────────────┬─────────────────────┐
-│ ✓ FAZER             │ ✗ NêO FAZER         │
+│ ✓ FAZER             │ ✗ Não FAZER         │
 ├─────────────────────┼─────────────────────┤
 │ Hooks impactantes   │ Intros longas       │
 │ Cortes rápidos      │ Cenas estáticas     │
@@ -332,7 +332,7 @@ Usar para contrastar opções:
 |------|-------|
 | 75%+ watch time = viral | TikTok Creator Portal |
 | 83% compras por impulso | Influencer Marketing Hub |
-| 65% decisêo em 3 segundos | Estudos de atençêo digital |
+| 65% decisão em 3 segundos | Estudos de atenção digital |
 | Framework 90 dias | Análise de contas de sucesso |
 | Efeito Halo | Marketing multi-channel research |
 
@@ -343,22 +343,22 @@ Usar para contrastar opções:
 ### Antes de Publicar, Verificar:
 
 **Estrutura:**
-- [ ] Header completo (badge, título, descriçêo)
+- [ ] Header completo (badge, título, descrição)
 - [ ] Stats banner com métricas relevantes
 - [ ] Seções bem separadas e identificáveis
 - [ ] Resumo/checklist no final
 - [ ] CTA de volta ao curso
 
 **Conteúdo:**
-- [ ] Cada conceito tem explicaçêo do "por quê"
+- [ ] Cada conceito tem explicação do "por quê"
 - [ ] Há exemplos práticos e hooks prontos
 - [ ] Comparações certo/errado quando aplicável
 - [ ] Dados com fontes citadas
-- [ ] Dicas de aplicaçêo prática
+- [ ] Dicas de aplicação prática
 
 **Visual:**
 - [ ] Emojis usados consistentemente
-- [ ] Cores seguem o padrêo do módulo
+- [ ] Cores seguem o padrão do módulo
 - [ ] Elementos visuais (barras, grids, timelines)
 - [ ] Hierarquia visual clara
 
@@ -370,7 +370,7 @@ Usar para contrastar opções:
 
 ---
 
-## 10. Template de Criaçêo de Novo Módulo
+## 10. Template de Criação de Novo Módulo
 
 ```markdown
 # Planejamento do Módulo X: [Nome]
